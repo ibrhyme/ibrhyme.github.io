@@ -1,0 +1,385 @@
+
+/* =========================================
+   LAB 9 - CUSTOM CSS
+   ========================================= */
+
+/* 1. GENERAL TYPOGRAPHY */
+
+:root {
+  --cv-primary: #176b70;
+  --cv-dark: #193247;
+  --cv-text: #425466;
+  --cv-light: #f3f7f8;
+  --cv-border: #dce7eb;
+  --cv-shadow: 0 10px 28px rgba(25, 50, 71, 0.09);
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: var(--cv-text);
+  line-height: 1.75;
+  background-color: #ffffff;
+}
+
+/* 2. HEADINGS */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Poppins", sans-serif;
+  color: var(--cv-dark);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.45rem;
+}
+
+h4 {
+  font-size: 1.2rem;
+}
+
+h5 {
+  font-size: 1.05rem;
+}
+
+h6 {
+  font-size: 0.95rem;
+}
+
+/* 3. PARAGRAPHS */
+
+p {
+  font-size: 1rem;
+  color: var(--cv-text);
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+
+/* 4. LINKS */
+
+a {
+  color: var(--cv-primary);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+a:hover {
+  color: #0b5055;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid rgba(23, 107, 112, 0.35);
+  outline-offset: 3px;
+}
+
+/* 5. BUTTONS */
+
+.php-email-form button[type="submit"],
+.btn,
+button:not(.header-toggle) {
+  background-color: var(--cv-primary);
+  color: #ffffff;
+  border: 1px solid var(--cv-primary);
+  border-radius: 12px;
+  padding: 11px 24px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.php-email-form button[type="submit"]:hover,
+.btn:hover,
+button:not(.header-toggle):hover {
+  background-color: #104f54;
+  border-color: #104f54;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(23, 107, 112, 0.2);
+}
+
+.php-email-form button[type="submit"]:active,
+.btn:active,
+button:not(.header-toggle):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* 6. SECTION SPACING */
+
+#about.section,
+#resume.section,
+#portfolio.section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+#about .section-title,
+#resume .section-title,
+#portfolio .section-title {
+  margin-bottom: 35px;
+}
+
+/* 7. ABOUT SECTION CONTENT BLOCK */
+
+#about .content {
+  background-color: #ffffff;
+  border: 1px solid var(--cv-border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--cv-shadow);
+}
+
+#about .content img,
+#about img.img-fluid {
+  border-radius: 16px;
+}
+
+/* 8. RESUME SECTION CONTENT BLOCKS */
+
+#resume .resume-item {
+  background-color: #ffffff;
+  border-top: 1px solid var(--cv-border);
+  border-right: 1px solid var(--cv-border);
+  border-bottom: 1px solid var(--cv-border);
+  border-left: 3px solid var(--cv-primary);
+  border-radius: 0 14px 14px 0;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--cv-shadow);
+}
+
+#resume .resume-title {
+  color: var(--cv-primary);
+  margin-bottom: 22px;
+}
+
+/* 9. PORTFOLIO SECTION CONTENT BLOCKS */
+
+#portfolio .portfolio-item {
+  border: 1px solid var(--cv-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: var(--cv-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#portfolio .portfolio-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(25, 50, 71, 0.15);
+}
+
+#portfolio .portfolio-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#portfolio .portfolio-info {
+  padding: 18px;
+}
+
+/* 10. SELECTED COMPONENT 1:
+      NAVIGATION BAR */
+
+.header .navmenu a {
+  background-color: #f1f6f7;
+  border: 1px solid #dce7eb;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 12px rgba(25, 50, 71, 0.07);
+  transition: all 0.25s ease;
+}
+
+.header .navmenu a:hover,
+.header .navmenu a.active,
+.header .navmenu li:hover > a {
+  background-color: var(--cv-primary);
+  color: #ffffff;
+  border-color: var(--cv-primary);
+  transform: translateX(4px);
+}
+
+/* 11. SELECTED COMPONENT 2:
+      SKILLS PROGRESS BARS */
+
+.skills .progress-bar-wrap {
+  height: 12px;
+  background-color: #e6eef0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(25, 50, 71, 0.12);
+}
+
+.skills .progress-bar {
+  height: 12px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #176b70, #48a6a0);
+  transition: width 0.8s ease;
+}
+
+/* =========================================
+   COMPLEMENTARY TASK
+   ========================================= */
+
+/* 12. UNORDERED LIST */
+
+#services .row.gy-4.mt-4 ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#services .row.gy-4.mt-4 ul > li {
+  position: relative;
+  padding: 11px 14px 11px 40px;
+  margin-bottom: 10px;
+  background-color: #f3f7f8;
+  border: 1px solid var(--cv-border);
+  border-radius: 10px;
+  color: var(--cv-text);
+}
+
+#services .row.gy-4.mt-4 ul > li::before {
+  content: "✓";
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  color: var(--cv-primary);
+  font-weight: 700;
+}
+
+/* 13. NESTED LIST */
+
+#services .row.gy-4.mt-4 ul ul {
+  margin-top: 12px;
+  margin-bottom: 3px;
+  padding-left: 14px;
+  border-left: 2px dashed #9abfc0;
+}
+
+#services .row.gy-4.mt-4 ul ul > li {
+  padding: 7px 12px 7px 30px;
+  background-color: #ffffff;
+  border: 1px solid #e6edef;
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+#services .row.gy-4.mt-4 ul ul > li::before {
+  content: "›";
+  left: 12px;
+  top: 5px;
+  color: #176b70;
+  font-size: 1.2rem;
+}
+
+/* 14. ORDERED LIST - CSS COUNTERS */
+
+#services .row.gy-4.mt-4 ol {
+  list-style: none;
+  counter-reset: website-step;
+  padding-left: 0;
+}
+
+#services .row.gy-4.mt-4 ol > li {
+  counter-increment: website-step;
+  position: relative;
+  padding: 13px 15px 13px 56px;
+  margin-bottom: 12px;
+  background-color: #f3f7f8;
+  border: 1px solid var(--cv-border);
+  border-radius: 11px;
+  min-height: 48px;
+}
+
+#services .row.gy-4.mt-4 ol > li::before {
+  content: counter(website-step);
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--cv-primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* 15. SERVICES TABLE */
+
+#services .table-responsive .table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--cv-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+#services .table-responsive thead th {
+  background-color: var(--cv-dark);
+  color: #ffffff;
+  text-align: center;
+  vertical-align: middle;
+  padding: 16px 14px;
+  border: none;
+  font-weight: 600;
+}
+
+#services .table-responsive tbody td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 14px;
+  border-color: var(--cv-border);
+  color: var(--cv-text);
+}
+
+/* Zebra rows */
+
+#services .table-responsive tbody tr:nth-child(even) > td {
+  background-color: #edf4f5;
+}
+
+#services .table-responsive tbody tr:hover > td {
+  background-color: #dceced;
+}
+
+/* 16. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  #about.section,
+  #resume.section,
+  #portfolio.section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  #about .content {
+    padding: 20px;
+  }
+
+  #resume .resume-item {
+    padding: 16px;
+  }
+
+  #services .table-responsive .table {
+    min-width: 560px;
+  }
+
+}
