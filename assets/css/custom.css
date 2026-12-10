@@ -179,10 +179,13 @@ button:not(.header-toggle):active {
   box-shadow: 0 15px 35px rgba(25, 50, 71, 0.15);
 }
 
+
 #portfolio .portfolio-item img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 320px;
+  object-fit: contain;
+  background-color: #171717;
 }
 
 #portfolio .portfolio-info {
@@ -380,6 +383,552 @@ button:not(.header-toggle):active {
 
   #services .table-responsive .table {
     min-width: 560px;
+  }
+
+}
+
+
+/* =========================================
+   LAB 10 - SKILL PROGRESS MODULE
+   ========================================= */
+
+/* Main overview cards */
+
+#skill-progress .skill-overview {
+  margin-bottom: 25px;
+}
+
+#skill-progress .skill-overview-card {
+  background: #ffffff;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  padding: 22px;
+  height: 100%;
+  box-shadow: var(--cv-shadow);
+  transition: all 0.3s ease;
+}
+
+#skill-progress .skill-overview-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cv-primary);
+}
+
+#skill-progress .skill-overview-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cv-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#skill-progress .skill-overview-label i {
+  color: var(--cv-primary);
+  font-size: 20px;
+}
+
+#skill-progress .skill-overview-value {
+  margin-top: 12px;
+  color: var(--cv-dark);
+  font-family: "Poppins", sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+#skill-progress .skill-overview-value span {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* XP Progress Bar */
+
+#skill-progress .skill-level-progress {
+  background: #ffffff;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  padding: 23px;
+  margin-bottom: 25px;
+  box-shadow: var(--cv-shadow);
+}
+
+#skill-progress .skill-level-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: var(--cv-dark);
+  font-weight: 600;
+}
+
+#skill-progress .skill-level-progress-heading strong {
+  color: var(--cv-primary);
+  font-size: 14px;
+}
+
+#skill-progress .skill-level-progress-track {
+  height: 13px;
+  background: #e7eff0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#skill-progress .skill-level-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #176b70, #39a6a0);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+#skill-progress .skill-level-progress p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #788995;
+}
+
+/* Statistics Cards */
+
+#skill-progress .skill-statistics {
+  margin-bottom: 40px;
+}
+
+#skill-progress .skill-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: #ffffff;
+  border: 1px solid var(--cv-border);
+  padding: 18px 20px;
+  border-radius: 13px;
+  height: 100%;
+  box-shadow: var(--cv-shadow);
+}
+
+#skill-progress .skill-stat-card > i {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3f3;
+  color: var(--cv-primary);
+  font-size: 21px;
+  border-radius: 12px;
+}
+
+#skill-progress .skill-stat-card span {
+  font-size: 13px;
+  color: var(--cv-text);
+}
+
+#skill-progress .skill-stat-card h3 {
+  margin: 3px 0 0;
+  font-size: 23px;
+  color: var(--cv-dark);
+}
+
+/* Kanban Board Heading */
+
+#skill-progress .skill-board-heading {
+  margin-bottom: 20px;
+}
+
+#skill-progress .skill-board-heading h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+  color: var(--cv-dark);
+}
+
+#skill-progress .skill-board-heading p {
+  font-size: 14px;
+  margin-bottom: 0;
+  color: var(--cv-text);
+}
+
+/* Kanban Columns */
+
+#skill-progress .skill-column {
+  padding: 18px;
+  height: 100%;
+  border-radius: 15px;
+  border: 1px solid var(--cv-border);
+}
+
+#skill-progress .planned-column {
+  background: #f0f3f8;
+}
+
+#skill-progress .progress-column {
+  background: #edf5fb;
+}
+
+#skill-progress .completed-column {
+  background: #eef7f1;
+}
+
+/* Column Headers */
+
+#skill-progress .skill-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(25, 50, 71, 0.12);
+}
+
+#skill-progress .skill-column-header h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  color: var(--cv-dark);
+}
+
+#skill-progress .skill-column-header h4 i {
+  color: var(--cv-primary);
+}
+
+#skill-progress .skill-column-header > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cv-text);
+  white-space: nowrap;
+}
+
+/* Skill Cards */
+
+#skill-progress .skill-card {
+  background: #ffffff;
+  border: 1px solid var(--cv-border);
+  border-radius: 11px;
+  padding: 17px;
+  margin-bottom: 13px;
+  box-shadow: 0 4px 12px rgba(25, 50, 71, 0.05);
+  transition: all 0.3s ease;
+}
+
+#skill-progress .skill-card:last-child {
+  margin-bottom: 0;
+}
+
+#skill-progress .skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(25, 50, 71, 0.12);
+}
+
+#skill-progress .skill-card h5 {
+  font-size: 15px;
+  color: var(--cv-dark);
+  margin: 0 0 15px;
+  font-weight: 700;
+}
+
+#skill-progress .skill-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Status Badges */
+
+#skill-progress .skill-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#skill-progress .planned-status {
+  background: #e4eaf3;
+  color: #526987;
+}
+
+#skill-progress .progress-status {
+  background: #e1effb;
+  color: #2874aa;
+}
+
+#skill-progress .completed-status {
+  background: #dff1e5;
+  color: #258452;
+}
+
+/* XP Badge */
+
+#skill-progress .skill-xp {
+  font-size: 12px;
+  color: var(--cv-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Responsive Design */
+
+@media (max-width: 991px) {
+
+  #skill-progress .skill-column {
+    min-height: auto;
+  }
+
+  #skill-progress .skill-overview-value {
+    font-size: 23px;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  #skill-progress .skill-level-progress-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #skill-progress .skill-overview-card {
+    padding: 17px;
+  }
+
+  #skill-progress .skill-stat-card {
+    padding: 15px;
+  }
+
+  #skill-progress .skill-column {
+    padding: 14px;
+  }
+
+}
+
+ 
+/* =========================================
+   LAB 10 - ANIMATED AURORA GRADIENT
+   ========================================= */
+
+#services.services {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eaf0f8 !important;
+}
+
+/* Moving colorful background */
+#services.services::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+
+  inset: -35%;
+
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 40, 130, 0.85),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 25%,
+      rgba(40, 130, 255, 0.85),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(130, 65, 255, 0.85),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(0, 220, 190, 0.8),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #7dd3fc,
+      #c4b5fd,
+      #fbcfe8
+    );
+
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+
+  filter: blur(35px) saturate(140%);
+  opacity: 0.95;
+
+  animation: auroraMovement 7s ease-in-out infinite alternate;
+}
+
+/* Keep website content above the animation */
+#services.services > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animation */
+@keyframes auroraMovement {
+  0% {
+    background-position: 0% 50%;
+    transform: translate(-5%, -3%) scale(1.05) rotate(-2deg);
+  }
+
+  50% {
+    background-position: 100% 50%;
+    transform: translate(4%, 4%) scale(1.15) rotate(3deg);
+  }
+
+  100% {
+    background-position: 0% 100%;
+    transform: translate(-3%, 2%) scale(1.1) rotate(-3deg);
+  }
+}
+
+/* =========================================
+   LAB 10 - ABOUT SHAPES FINAL VERSION
+   ========================================= */
+
+#about {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Animation container */
+#about .about-animated-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Common shape properties */
+#about .about-animated-shapes .about-shape {
+  position: absolute;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  will-change: transform;
+}
+
+/* =========================================
+   CIRCLE - RIGHT SIDE
+   ========================================= */
+
+#about .about-circle {
+  width: 76px;
+  height: 76px;
+
+  top: 12%;
+  right: 24px;
+
+  border-radius: 50%;
+  border: 6px solid rgba(23, 107, 112, 0.55);
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    #65e0ca,
+    rgba(23, 107, 112, 0.22)
+  );
+
+  box-shadow: 0 8px 30px rgba(23, 107, 112, 0.2);
+
+  animation: finalCircleTravel 5s ease-in-out infinite alternate !important;
+}
+
+@keyframes finalCircleTravel {
+
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
+  }
+
+  50% {
+    transform: translate3d(-12px, 140px, 0) rotate(180deg) scale(1.1);
+  }
+
+  100% {
+    transform: translate3d(0, 280px, 0) rotate(360deg) scale(1);
+  }
+}
+
+/* =========================================
+   TRIANGLE - LEFT SIDE
+   ========================================= */
+
+#about .about-triangle {
+  width: 76px;
+  height: 76px;
+
+  bottom: 12%;
+  left: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #32b9b0,
+    #397fc4,
+    #8174cf
+  );
+
+  clip-path: polygon(
+    50% 0%,
+    0% 100%,
+    100% 100%
+  );
+
+  filter: drop-shadow(0 8px 12px rgba(23, 107, 112, 0.2));
+
+  animation: finalTriangleTravel 6s ease-in-out infinite alternate !important;
+}
+
+@keyframes finalTriangleTravel {
+
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
+  }
+
+  50% {
+    transform: translate3d(12px, -140px, 0) rotate(180deg) scale(1.1);
+  }
+
+  100% {
+    transform: translate3d(0, -280px, 0) rotate(360deg) scale(1);
+  }
+}
+
+/* =========================================
+   TABLET AND MOBILE
+   ========================================= */
+
+@media (max-width: 991px) {
+
+  #about .about-circle {
+    width: 48px;
+    height: 48px;
+    right: 8px;
+  }
+
+  #about .about-triangle {
+    width: 48px;
+    height: 48px;
+    left: 8px;
+  }
+
+  @keyframes finalCircleTravel {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+    to {
+      transform: translateY(130px) rotate(360deg);
+    }
+  }
+
+  @keyframes finalTriangleTravel {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+    to {
+      transform: translateY(-130px) rotate(360deg);
+    }
   }
 
 }
