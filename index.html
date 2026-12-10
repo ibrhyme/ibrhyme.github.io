@@ -870,35 +870,189 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
+            <!-- LAB 11 - JavaScript Contact Form -->
+            <form id="lab11ContactForm"
+                  class="lab11-contact-form"
+                  novalidate>
 
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+              <div class="row gy-3">
+
+                <!-- First Name -->
+                <div class="col-md-6 lab11-field">
+                  <label for="firstName">First Name *</label>
+                  <input type="text"
+                         class="form-control"
+                         id="firstName"
+                         name="firstName"
+                         placeholder="Enter your first name"
+                         autocomplete="given-name"
+                         data-field="firstName"
+                         data-error="firstNameError"
+                         required>
+                  <small class="lab11-error" id="firstNameError"></small>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <!-- Last Name -->
+                <div class="col-md-6 lab11-field">
+                  <label for="lastName">Last Name *</label>
+                  <input type="text"
+                         class="form-control"
+                         id="lastName"
+                         name="lastName"
+                         placeholder="Enter your last name"
+                         autocomplete="family-name"
+                         data-field="lastName"
+                         data-error="lastNameError"
+                         required>
+                  <small class="lab11-error" id="lastNameError"></small>
                 </div>
 
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                <!-- Email -->
+                <div class="col-md-6 lab11-field">
+                  <label for="email">Email Address *</label>
+                  <input type="email"
+                         class="form-control"
+                         id="email"
+                         name="email"
+                         placeholder="example@email.com"
+                         autocomplete="email"
+                         data-field="email"
+                         data-error="emailError"
+                         required>
+                  <small class="lab11-error" id="emailError"></small>
                 </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                <!-- Phone -->
+                <div class="col-md-6 lab11-field">
+                  <label for="phone">Phone Number *</label>
+                  <input type="tel"
+                         class="form-control"
+                         id="phone"
+                         name="phone"
+                         placeholder="+370 612 34567"
+                         autocomplete="tel"
+                         inputmode="numeric"
+                         maxlength="14"
+                         data-field="phone"
+                         data-error="phoneError"
+                         required>
+                  <small class="lab11-error" id="phoneError"></small>
                 </div>
 
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                <!-- Address -->
+                <div class="col-12 lab11-field">
+                  <label for="address">Address *</label>
+                  <input type="text"
+                         class="form-control"
+                         id="address"
+                         name="address"
+                         placeholder="Enter your address"
+                         autocomplete="street-address"
+                         data-field="address"
+                         data-error="addressError"
+                         required>
+                  <small class="lab11-error" id="addressError"></small>
+                </div>
 
-                  <button type="submit">Send Message</button>
+                <!-- Rating Heading -->
+                <div class="col-12">
+                  <h4 class="lab11-rating-title">Rate Your Experience</h4>
+                  <p class="lab11-rating-description">
+                    Please rate the following aspects from 1 to 10.
+                  </p>
+                </div>
+
+                <!-- Rating 1 -->
+                <div class="col-md-4 lab11-field">
+                  <label for="rating1">Website Design *</label>
+                  <input type="number"
+                         class="form-control"
+                         id="rating1"
+                         name="rating1"
+                         min="1"
+                         max="10"
+                         step="1"
+                         placeholder="1 - 10"
+                         data-field="rating1"
+                         data-error="rating1Error"
+                         required>
+                  <small class="lab11-error" id="rating1Error"></small>
+                </div>
+
+                <!-- Rating 2 -->
+                <div class="col-md-4 lab11-field">
+                  <label for="rating2">Website Content *</label>
+                  <input type="number"
+                         class="form-control"
+                         id="rating2"
+                         name="rating2"
+                         min="1"
+                         max="10"
+                         step="1"
+                         placeholder="1 - 10"
+                         data-field="rating2"
+                         data-error="rating2Error"
+                         required>
+                  <small class="lab11-error" id="rating2Error"></small>
+                </div>
+
+                <!-- Rating 3 -->
+                <div class="col-md-4 lab11-field">
+                  <label for="rating3">Overall Experience *</label>
+                  <input type="number"
+                         class="form-control"
+                         id="rating3"
+                         name="rating3"
+                         min="1"
+                         max="10"
+                         step="1"
+                         placeholder="1 - 10"
+                         data-field="rating3"
+                         data-error="rating3Error"
+                         required>
+                  <small class="lab11-error" id="rating3Error"></small>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-12">
+                  <div class="lab11-actions">
+
+                    <button type="button"
+                            id="clearForm"
+                            class="lab11-clear">
+                      <i class="bi bi-arrow-counterclockwise"></i>
+                      Clear
+                    </button>
+
+                    <button type="submit"
+                            id="submitForm"
+                            class="lab11-submit"
+                            disabled>
+                      <i class="bi bi-send"></i>
+                      Submit
+                    </button>
+
+                  </div>
                 </div>
 
               </div>
+
             </form>
+
+            <!-- Form Results -->
+            <div id="formOutput" class="lab11-result" hidden>
+
+              <h4>Submitted Form Data</h4>
+
+              <div id="submittedData"></div>
+
+              <div class="lab11-average">
+                <strong>Average Rating:</strong>
+                <span id="averageRating"></span>
+              </div>
+
+            </div>
+            <!-- END LAB 11 CONTACT FORM -->
           </div><!-- End Contact Form -->
 
         </div>
@@ -955,6 +1109,8 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <!-- Laboratory Work 11 -->
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
