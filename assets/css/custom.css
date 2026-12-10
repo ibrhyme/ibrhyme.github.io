@@ -932,3 +932,35 @@ button:not(.header-toggle):active {
   }
 
 }
+
+/* LAB 12 - DYNAMIC SKILL STATUS SELECT */
+
+#skill-progress .skill-status-label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 5px;
+  color: #788995;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#skill-progress .skill-status-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #dce5e8;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #193247;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#skill-progress .skill-status-select:focus {
+  border-color: #176b70;
+  box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.12);
+  outline: none;
+}
+
+#skill-progress .skill-card {
+  margin-bottom: 15px;
+}

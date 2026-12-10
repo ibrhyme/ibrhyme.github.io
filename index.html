@@ -214,7 +214,7 @@
 
     </section><!-- /Skills Section -->
 
-   <!-- Skill Progress Section -->
+  <!-- Skill Progress Section -->
 <section id="skill-progress" class="skill-progress section">
 
   <div class="container section-title" data-aos="fade-up">
@@ -232,7 +232,9 @@
           <div class="skill-overview-label">
             <i class="bi bi-star"></i> Total XP
           </div>
-          <div class="skill-overview-value">120 <span>XP</span></div>
+          <div class="skill-overview-value">
+            <span id="totalXPValue">120</span> <span>XP</span>
+          </div>
         </div>
       </div>
 
@@ -241,7 +243,7 @@
           <div class="skill-overview-label">
             <i class="bi bi-award"></i> Current Level
           </div>
-          <div class="skill-overview-value">Level 2</div>
+          <div class="skill-overview-value" id="currentLevel">Level 2</div>
         </div>
       </div>
 
@@ -250,7 +252,7 @@
           <div class="skill-overview-label">
             <i class="bi bi-trophy"></i> Current Rank
           </div>
-          <div class="skill-overview-value">Trainee</div>
+          <div class="skill-overview-value" id="currentRank">Trainee</div>
         </div>
       </div>
 
@@ -260,23 +262,25 @@
     <div class="skill-level-progress">
 
       <div class="skill-level-progress-heading">
-        <span>Progress to Level 3</span>
-        <strong>120 / 150 XP</strong>
+        <span id="levelProgressLabel">Progress to Level 3</span>
+        <strong id="levelProgressText">120 XP / 150 XP</strong>
       </div>
 
       <div class="skill-level-progress-track"
+           id="xpProgressTrack"
            role="progressbar"
-           aria-valuenow="80"
+           aria-valuenow="70"
            aria-valuemin="0"
            aria-valuemax="100">
 
         <div class="skill-level-progress-fill"
-             style="width: 80%;">
+             id="xpProgressFill"
+             style="width: 70%;">
         </div>
 
       </div>
 
-      <p>30 XP remaining to reach Specialist rank.</p>
+      <p id="xpProgressMessage">30 XP remaining to reach Specialist rank.</p>
 
     </div>
 
@@ -288,7 +292,7 @@
           <i class="bi bi-code-slash"></i>
           <div>
             <span>Total Skills</span>
-            <h3>8</h3>
+            <h3 id="totalSkills">8</h3>
           </div>
         </div>
       </div>
@@ -298,7 +302,7 @@
           <i class="bi bi-check-circle"></i>
           <div>
             <span>Completed Skills</span>
-            <h3>3</h3>
+            <h3 id="completedSkills">3</h3>
           </div>
         </div>
       </div>
@@ -308,7 +312,7 @@
           <i class="bi bi-graph-up"></i>
           <div>
             <span>Completion Rate</span>
-            <h3>38%</h3>
+            <h3 id="completionRate">38%</h3>
           </div>
         </div>
       </div>
@@ -318,110 +322,49 @@
     <!-- Skill Kanban Board -->
     <div class="skill-board-heading">
       <h3>Skill Kanban Board</h3>
-      <p>8 technical skills with 335 XP in total.</p>
+      <p id="assignedTotalXP">8 technical skills with 335 XP in total.</p>
     </div>
 
     <div class="row gy-4 skill-kanban-board">
 
-      <!-- Planned Column -->
+      <!-- Planned -->
       <div class="col-lg-4">
-
         <div class="skill-column planned-column">
 
           <div class="skill-column-header">
             <h4><i class="bi bi-calendar-plus"></i> Planned</h4>
-            <span>2 Skills</span>
+            <span id="plannedCount">2 Skills</span>
           </div>
 
-          <div class="skill-card">
-            <h5>Embedded Systems</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status planned-status">Planned</span>
-              <span class="skill-xp">35 XP</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <h5>KiCad PCB Design</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status planned-status">Planned</span>
-              <span class="skill-xp">40 XP</span>
-            </div>
-          </div>
+          <div id="plannedSkills"></div>
 
         </div>
       </div>
 
-      <!-- In Progress Column -->
+      <!-- In Progress -->
       <div class="col-lg-4">
-
         <div class="skill-column progress-column">
 
           <div class="skill-column-header">
             <h4><i class="bi bi-arrow-repeat"></i> In Progress</h4>
-            <span>3 Skills</span>
+            <span id="progressCount">3 Skills</span>
           </div>
 
-          <div class="skill-card">
-            <h5>JavaScript</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status progress-status">In Progress</span>
-              <span class="skill-xp">45 XP</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <h5>Python Programming</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status progress-status">In Progress</span>
-              <span class="skill-xp">45 XP</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <h5>C / C++ Programming</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status progress-status">In Progress</span>
-              <span class="skill-xp">50 XP</span>
-            </div>
-          </div>
+          <div id="progressSkills"></div>
 
         </div>
       </div>
 
-      <!-- Completed Column -->
+      <!-- Completed -->
       <div class="col-lg-4">
-
         <div class="skill-column completed-column">
 
           <div class="skill-column-header">
             <h4><i class="bi bi-check-circle"></i> Completed</h4>
-            <span>3 Skills</span>
+            <span id="completedCount">3 Skills</span>
           </div>
 
-          <div class="skill-card">
-            <h5>HTML &amp; CSS</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status completed-status">Completed</span>
-              <span class="skill-xp">60 XP</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <h5>Git &amp; GitHub</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status completed-status">Completed</span>
-              <span class="skill-xp">40 XP</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <h5>MATLAB</h5>
-            <div class="skill-card-footer">
-              <span class="skill-status completed-status">Completed</span>
-              <span class="skill-xp">20 XP</span>
-            </div>
-          </div>
+          <div id="completedSkillsList"></div>
 
         </div>
       </div>

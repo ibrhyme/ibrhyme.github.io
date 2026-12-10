@@ -1,22 +1,33 @@
-/* =========================================
-   LABORATORY WORK 11
-   JAVASCRIPT FORMS
-   ========================================= */
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    initializeContactForm();
+    initializeSkillProgress();
+
+});
+
+
+/* =====================================================
+   LABORATORY WORK 11
+   JAVASCRIPT CONTACT FORM
+   ===================================================== */
+
+function initializeContactForm() {
+
     const form = document.getElementById("lab11ContactForm");
+
+    if (!form) {
+        console.warn("Lab 11 contact form was not found.");
+        return;
+    }
+
     const submitButton = document.getElementById("submitForm");
     const clearButton = document.getElementById("clearForm");
 
     const output = document.getElementById("formOutput");
     const submittedData = document.getElementById("submittedData");
     const averageRating = document.getElementById("averageRating");
-
-    if (!form) {
-        console.error("Lab 11 contact form was not found.");
-        return;
-    }
 
     const fields = Array.from(
         form.querySelectorAll("[data-field]")
@@ -26,10 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const phoneField = document.getElementById("phone");
 
-    /* =====================================
-       PHONE NUMBER FORMATTING
-       Lithuanian format: +370 6xx xxxxx
-       ===================================== */
+
+    /* PHONE NUMBER FORMATTING */
 
     function getPhoneDigits(value) {
 
@@ -43,6 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return digits.substring(0, 8);
     }
+
 
     function formatPhone(value) {
 
@@ -64,21 +74,25 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    phoneField.addEventListener("input", function () {
 
-        this.value = formatPhone(this.value);
+    if (phoneField) {
 
-        touchedFields.add(this);
+        phoneField.addEventListener("input", function () {
 
-        validateField(this);
+            this.value = formatPhone(this.value);
 
-        updateSubmitButton();
-    });
+            touchedFields.add(this);
+
+            validateField(this);
+
+            updateSubmitButton();
+
+        });
+
+    }
 
 
-    /* =====================================
-       FIELD VALIDATION
-       ===================================== */
+    /* FIELD VALIDATION */
 
     function getFieldError(field) {
 
@@ -100,6 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 break;
 
+
             case "email":
 
                 const emailPattern =
@@ -111,15 +126,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 break;
 
+
             case "phone":
 
                 const digits = getPhoneDigits(value);
 
                 if (!/^6\d{7}$/.test(digits)) {
-                    return "Enter 8 digits starting with 6. Example: +370 612 34567.";
+                    return "Enter 8 digits starting with 6.";
                 }
 
                 break;
+
 
             case "address":
 
@@ -128,6 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 break;
+
 
             case "rating1":
             case "rating2":
@@ -144,15 +162,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 break;
+
         }
 
         return "";
     }
 
 
-    /* =====================================
-       SHOW VALIDATION MESSAGES
-       ===================================== */
+    /* VALIDATION DISPLAY */
 
     function validateField(field) {
 
@@ -168,16 +185,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
             field.classList.add("is-invalid");
 
-            if (touchedFields.has(field)) {
+            if (touchedFields.has(field) && errorElement) {
                 errorElement.textContent = errorMessage;
-            } else {
-                errorElement.textContent = "";
             }
 
             return false;
         }
 
-        errorElement.textContent = "";
+        if (errorElement) {
+            errorElement.textContent = "";
+        }
 
         if (field.value.trim() !== "") {
             field.classList.add("is-valid");
@@ -187,9 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =====================================
-       CHECK ALL FIELDS
-       ===================================== */
+    /* SUBMIT BUTTON CONTROL */
 
     function updateSubmitButton() {
 
@@ -197,13 +212,13 @@ document.addEventListener("DOMContentLoaded", function () {
             return getFieldError(field) === "";
         });
 
-        submitButton.disabled = !allValid;
+        if (submitButton) {
+            submitButton.disabled = !allValid;
+        }
     }
 
 
-    /* =====================================
-       REAL-TIME VALIDATION
-       ===================================== */
+    /* REAL-TIME VALIDATION */
 
     fields.forEach(function (field) {
 
@@ -234,9 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =====================================
-       SUBMIT FORM
-       ===================================== */
+    /* SUBMIT FORM */
 
     form.addEventListener("submit", function (event) {
 
@@ -260,7 +273,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        /* Create JavaScript object */
+
+        /* CREATE JAVASCRIPT OBJECT */
 
         const formData = {
 
@@ -291,12 +305,12 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
 
-        /* Output object to browser console */
+        /* CONSOLE LOG */
 
         console.log("Contact Form Data:", formData);
 
 
-        /* Calculate average rating */
+        /* CALCULATE AVERAGE */
 
         const average = (
             formData.websiteDesignRating +
@@ -305,19 +319,28 @@ document.addEventListener("DOMContentLoaded", function () {
         ) / 3;
 
 
-        /* Display submitted data on website */
+        /* DISPLAY FORM DATA */
 
         submittedData.replaceChildren();
 
         const displayItems = [
+
             ["First name", formData.firstName],
+
             ["Last name", formData.lastName],
+
             ["Email", formData.email],
+
             ["Phone number", formData.phoneNumber],
+
             ["Address", formData.address],
+
             ["Website design rating", formData.websiteDesignRating],
+
             ["Website content rating", formData.websiteContentRating],
+
             ["Overall experience rating", formData.overallExperienceRating]
+
         ];
 
         displayItems.forEach(function (item) {
@@ -339,7 +362,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        /* Display average rating */
+        /* DISPLAY AVERAGE */
 
         averageRating.textContent =
             formData.firstName +
@@ -349,8 +372,6 @@ document.addEventListener("DOMContentLoaded", function () {
             average.toFixed(1) +
             " / 10";
 
-
-        /* Show result section */
 
         output.hidden = false;
 
@@ -362,53 +383,756 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =====================================
-       CLEAR FORM
-       ===================================== */
+    /* CLEAR FORM */
 
-    clearButton.addEventListener("click", function () {
+    if (clearButton) {
 
-        /* Reset all input fields */
+        clearButton.addEventListener("click", function () {
 
-        form.reset();
+            form.reset();
 
-        /* Clear touched fields */
+            touchedFields.clear();
 
-        touchedFields.clear();
+            fields.forEach(function (field) {
 
-        /* Remove validation styles and messages */
+                field.classList.remove("is-valid", "is-invalid");
 
-        fields.forEach(function (field) {
+                const errorElement = document.getElementById(
+                    field.dataset.error
+                );
 
-            field.classList.remove("is-valid", "is-invalid");
+                if (errorElement) {
+                    errorElement.textContent = "";
+                }
 
-            const errorElement = document.getElementById(
-                field.dataset.error
-            );
+            });
 
-            errorElement.textContent = "";
+            submittedData.replaceChildren();
+
+            averageRating.textContent = "";
+
+            output.hidden = true;
+
+            updateSubmitButton();
 
         });
 
-        /* Clear displayed result */
+    }
 
-        submittedData.replaceChildren();
-
-        averageRating.textContent = "";
-
-        output.hidden = true;
-
-        /* Disable submit button again */
-
-        updateSubmitButton();
-
-    });
-
-
-    /* Initial form state */
 
     updateSubmitButton();
 
     console.log("Laboratory Work 11 initialized successfully.");
 
-});
+}
+
+
+/* =====================================================
+   LABORATORY WORK 12
+   INTERACTIVE SKILL PROGRESS MODULE
+   ===================================================== */
+
+
+/* INITIAL SKILL DATA */
+
+const defaultSkills = [
+
+    {
+        id: "embedded-systems",
+        name: "Embedded Systems",
+        status: "Planned",
+        xp: 35
+    },
+
+    {
+        id: "kicad",
+        name: "KiCad PCB Design",
+        status: "Planned",
+        xp: 40
+    },
+
+    {
+        id: "javascript",
+        name: "JavaScript",
+        status: "In Progress",
+        xp: 45
+    },
+
+    {
+        id: "python",
+        name: "Python Programming",
+        status: "In Progress",
+        xp: 45
+    },
+
+    {
+        id: "cpp",
+        name: "C / C++ Programming",
+        status: "In Progress",
+        xp: 50
+    },
+
+    {
+        id: "html-css",
+        name: "HTML & CSS",
+        status: "Completed",
+        xp: 60
+    },
+
+    {
+        id: "git",
+        name: "Git & GitHub",
+        status: "Completed",
+        xp: 40
+    },
+
+    {
+        id: "matlab",
+        name: "MATLAB",
+        status: "Completed",
+        xp: 20
+    }
+
+];
+
+
+const VALID_STATUSES = [
+    "Planned",
+    "In Progress",
+    "Completed"
+];
+
+const STORAGE_KEY = "lab12SkillStatuses_v1";
+
+let skills = [];
+
+
+/* =====================================================
+   INITIALIZE SKILL PROGRESS
+   ===================================================== */
+
+function initializeSkillProgress() {
+
+    const section = document.getElementById("skill-progress");
+
+    if (!section) {
+        console.warn("Lab 12 Skill Progress section was not found.");
+        return;
+    }
+
+    const plannedContainer =
+        document.getElementById("plannedSkills");
+
+    const progressContainer =
+        document.getElementById("progressSkills");
+
+    const completedContainer =
+        document.getElementById("completedSkillsList");
+
+    const board = section.querySelector(".skill-kanban-board");
+
+    if (
+        !plannedContainer ||
+        !progressContainer ||
+        !completedContainer ||
+        !board
+    ) {
+        console.error("Skill board HTML elements are missing.");
+        return;
+    }
+
+
+    /* LOAD SAVED DATA */
+
+    skills = loadSkillsFromStorage();
+
+
+    /* INITIAL RENDER */
+
+    renderSkillCards();
+
+    updateProgressInformation();
+
+    updateSkillStatistics();
+
+
+    /* STATUS CHANGE EVENT */
+
+    board.addEventListener("change", function (event) {
+
+        if (!event.target.classList.contains("skill-status-select")) {
+            return;
+        }
+
+        const skillId = event.target.dataset.skillId;
+
+        const newStatus = event.target.value;
+
+        changeSkillStatus(skillId, newStatus);
+
+    });
+
+
+    console.log("Laboratory Work 12 initialized successfully.");
+
+}
+
+
+/* =====================================================
+   LOAD SKILLS FROM LOCAL STORAGE
+   ===================================================== */
+
+function loadSkillsFromStorage() {
+
+    const initialSkills = defaultSkills.map(function (skill) {
+        return { ...skill };
+    });
+
+    try {
+
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedData) {
+            return initialSkills;
+        }
+
+        const savedStatuses = JSON.parse(savedData);
+
+        if (!Array.isArray(savedStatuses)) {
+            return initialSkills;
+        }
+
+        return initialSkills.map(function (skill) {
+
+            const savedSkill = savedStatuses.find(function (item) {
+                return item && item.id === skill.id;
+            });
+
+            if (
+                savedSkill &&
+                VALID_STATUSES.includes(savedSkill.status)
+            ) {
+                skill.status = savedSkill.status;
+            }
+
+            return skill;
+
+        });
+
+    } catch (error) {
+
+        console.warn("Could not load saved skills:", error);
+
+        return initialSkills;
+
+    }
+
+}
+
+
+/* =====================================================
+   SAVE SKILLS TO LOCAL STORAGE
+   ===================================================== */
+
+function saveSkillsToStorage() {
+
+    try {
+
+        const dataToSave = skills.map(function (skill) {
+
+            return {
+                id: skill.id,
+                status: skill.status
+            };
+
+        });
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(dataToSave)
+        );
+
+    } catch (error) {
+
+        console.error("Could not save skills:", error);
+
+    }
+
+}
+
+
+/* =====================================================
+   CREATE INDIVIDUAL SKILL CARD
+   ===================================================== */
+
+function createSkillCard(skill) {
+
+    const card = document.createElement("div");
+
+    card.className = "skill-card";
+
+
+    /* SKILL NAME */
+
+    const title = document.createElement("h5");
+
+    title.textContent = skill.name;
+
+
+    /* CARD FOOTER */
+
+    const footer = document.createElement("div");
+
+    footer.className = "skill-card-footer";
+
+
+    /* STATUS BADGE */
+
+    const statusBadge = document.createElement("span");
+
+    statusBadge.className =
+        "skill-status " +
+        getStatusClass(skill.status);
+
+    statusBadge.textContent = skill.status;
+
+
+    /* XP VALUE */
+
+    const xpValue = document.createElement("span");
+
+    xpValue.className = "skill-xp";
+
+    xpValue.textContent = skill.xp + " XP";
+
+
+    footer.appendChild(statusBadge);
+
+    footer.appendChild(xpValue);
+
+
+    /* STATUS LABEL */
+
+    const statusLabel = document.createElement("label");
+
+    statusLabel.className = "skill-status-label";
+
+    statusLabel.textContent = "Change Status";
+
+    statusLabel.htmlFor = "status-" + skill.id;
+
+
+    /* STATUS SELECT */
+
+    const statusSelect = document.createElement("select");
+
+    statusSelect.className = "skill-status-select";
+
+    statusSelect.id = "status-" + skill.id;
+
+    statusSelect.dataset.skillId = skill.id;
+
+    statusSelect.setAttribute("aria-label", "Change status for " + skill.name);
+
+
+    VALID_STATUSES.forEach(function (status) {
+
+        const option = document.createElement("option");
+
+        option.value = status;
+
+        option.textContent = status;
+
+        if (status === skill.status) {
+            option.selected = true;
+        }
+
+        statusSelect.appendChild(option);
+
+    });
+
+
+    /* BUILD CARD */
+
+    card.appendChild(title);
+
+    card.appendChild(footer);
+
+    card.appendChild(statusLabel);
+
+    card.appendChild(statusSelect);
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   GET STATUS CSS CLASS
+   ===================================================== */
+
+function getStatusClass(status) {
+
+    switch (status) {
+
+        case "Planned":
+            return "planned-status";
+
+        case "In Progress":
+            return "progress-status";
+
+        case "Completed":
+            return "completed-status";
+
+        default:
+            return "";
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER ALL SKILL CARDS
+   ===================================================== */
+
+function renderSkillCards() {
+
+    const plannedContainer =
+        document.getElementById("plannedSkills");
+
+    const progressContainer =
+        document.getElementById("progressSkills");
+
+    const completedContainer =
+        document.getElementById("completedSkillsList");
+
+
+    if (
+        !plannedContainer ||
+        !progressContainer ||
+        !completedContainer
+    ) {
+        return;
+    }
+
+
+    /* CLEAR OLD CARDS */
+
+    plannedContainer.replaceChildren();
+
+    progressContainer.replaceChildren();
+
+    completedContainer.replaceChildren();
+
+
+    /* RENDER CARDS INTO THEIR CATEGORIES */
+
+    skills.forEach(function (skill) {
+
+        const card = createSkillCard(skill);
+
+        if (skill.status === "Planned") {
+
+            plannedContainer.appendChild(card);
+
+        } else if (skill.status === "In Progress") {
+
+            progressContainer.appendChild(card);
+
+        } else if (skill.status === "Completed") {
+
+            completedContainer.appendChild(card);
+
+        }
+
+    });
+
+
+    /* UPDATE CATEGORY COUNTS */
+
+    const plannedCount = skills.filter(function (skill) {
+        return skill.status === "Planned";
+    }).length;
+
+    const progressCount = skills.filter(function (skill) {
+        return skill.status === "In Progress";
+    }).length;
+
+    const completedCount = skills.filter(function (skill) {
+        return skill.status === "Completed";
+    }).length;
+
+
+    document.getElementById("plannedCount").textContent =
+        plannedCount + " Skills";
+
+    document.getElementById("progressCount").textContent =
+        progressCount + " Skills";
+
+    document.getElementById("completedCount").textContent =
+        completedCount + " Skills";
+
+}
+
+
+/* =====================================================
+   CHANGE SKILL STATUS
+   ===================================================== */
+
+function changeSkillStatus(skillId, newStatus) {
+
+    if (!VALID_STATUSES.includes(newStatus)) {
+        return;
+    }
+
+    const skill = skills.find(function (item) {
+        return item.id === skillId;
+    });
+
+    if (!skill) {
+        return;
+    }
+
+
+    /* UPDATE STATUS */
+
+    skill.status = newStatus;
+
+
+    /* SAVE NEW STATUS */
+
+    saveSkillsToStorage();
+
+
+    /* RENDER NEW BOARD */
+
+    renderSkillCards();
+
+
+    /* UPDATE ALL INFORMATION */
+
+    updateProgressInformation();
+
+    updateSkillStatistics();
+
+
+    console.log(
+        "Skill status changed:",
+        skill.name,
+        "->",
+        newStatus
+    );
+
+}
+
+
+/* =====================================================
+   CALCULATE TOTAL COMPLETED XP
+   ===================================================== */
+
+function calculateTotalXP() {
+
+    return skills
+        .filter(function (skill) {
+            return skill.status === "Completed";
+        })
+        .reduce(function (total, skill) {
+            return total + skill.xp;
+        }, 0);
+
+}
+
+
+/* =====================================================
+   GET CURRENT LEVEL AND RANK
+   ===================================================== */
+
+function getLevelInformation(totalXP) {
+
+    if (totalXP >= 300) {
+
+        return {
+            level: 4,
+            rank: "Professional",
+            startXP: 300,
+            nextXP: 300,
+            progress: 100
+        };
+
+    }
+
+    if (totalXP >= 150) {
+
+        return {
+            level: 3,
+            rank: "Specialist",
+            startXP: 150,
+            nextXP: 300,
+            progress: ((totalXP - 150) / 150) * 100
+        };
+
+    }
+
+    if (totalXP >= 50) {
+
+        return {
+            level: 2,
+            rank: "Trainee",
+            startXP: 50,
+            nextXP: 150,
+            progress: ((totalXP - 50) / 100) * 100
+        };
+
+    }
+
+    return {
+        level: 1,
+        rank: "Beginner",
+        startXP: 0,
+        nextXP: 50,
+        progress: (totalXP / 50) * 100
+    };
+
+}
+
+
+/* =====================================================
+   UPDATE XP, LEVEL, RANK AND PROGRESS BAR
+   ===================================================== */
+
+function updateProgressInformation() {
+
+    const totalXP = calculateTotalXP();
+
+    const levelInfo = getLevelInformation(totalXP);
+
+
+    /* TOTAL XP */
+
+    document.getElementById("totalXPValue").textContent =
+        totalXP;
+
+
+    /* CURRENT LEVEL */
+
+    document.getElementById("currentLevel").textContent =
+        "Level " + levelInfo.level;
+
+
+    /* CURRENT RANK */
+
+    document.getElementById("currentRank").textContent =
+        levelInfo.rank;
+
+
+    /* PROGRESS BAR */
+
+    const progressFill =
+        document.getElementById("xpProgressFill");
+
+    const progressTrack =
+        document.getElementById("xpProgressTrack");
+
+    const progressText =
+        document.getElementById("levelProgressText");
+
+    const progressLabel =
+        document.getElementById("levelProgressLabel");
+
+    const progressMessage =
+        document.getElementById("xpProgressMessage");
+
+
+    const percentage = Math.max(
+        0,
+        Math.min(100, levelInfo.progress)
+    );
+
+
+    progressFill.style.width = percentage + "%";
+
+    progressTrack.setAttribute(
+        "aria-valuenow",
+        Math.round(percentage)
+    );
+
+
+    if (levelInfo.level === 4) {
+
+        progressLabel.textContent = "Maximum Level Reached";
+
+        progressText.textContent = totalXP + " XP";
+
+        progressMessage.textContent =
+            "Congratulations! You have reached Professional rank.";
+
+    } else {
+
+        const nextLevel = levelInfo.level + 1;
+
+        const remainingXP = levelInfo.nextXP - totalXP;
+
+        progressLabel.textContent =
+            "Progress to Level " + nextLevel;
+
+        progressText.textContent =
+            totalXP + " XP / " + levelInfo.nextXP + " XP";
+
+        progressMessage.textContent =
+            remainingXP +
+            " XP remaining to reach " +
+            getLevelInformation(levelInfo.nextXP).rank +
+            " rank.";
+
+    }
+
+}
+
+
+/* =====================================================
+   UPDATE SKILL STATISTICS
+   ===================================================== */
+
+function updateSkillStatistics() {
+
+    const totalSkills = skills.length;
+
+    const completedSkills = skills.filter(function (skill) {
+        return skill.status === "Completed";
+    }).length;
+
+
+    /* COMPLETION PERCENTAGE */
+
+    const completionPercentage = totalSkills > 0
+        ? Math.round((completedSkills / totalSkills) * 100)
+        : 0;
+
+
+    /* UPDATE HTML */
+
+    document.getElementById("totalSkills").textContent =
+        totalSkills;
+
+    document.getElementById("completedSkills").textContent =
+        completedSkills;
+
+    document.getElementById("completionRate").textContent =
+        completionPercentage + "%";
+
+
+    /* TOTAL ASSIGNED XP */
+
+    const assignedXP = skills.reduce(function (total, skill) {
+        return total + skill.xp;
+    }, 0);
+
+    document.getElementById("assignedTotalXP").textContent =
+        totalSkills +
+        " technical skills with " +
+        assignedXP +
+        " XP in total.";
+
+}
